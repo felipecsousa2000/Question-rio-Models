@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>MATERIAL DE REVISÃO — models.py</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>MATERIAL DE REVISÃO — Entendendo o models.py</h1>
+
+    <section class="codigo-bloco">
+<pre>
+from mercado import db 
+
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    usuario = db.Column(db.String(length=30), nullable=False, unique=True)
+    email = db.Column(db.String(length=50), nullable=False, unique=True)
+    senha = db.Column(db.String(length=60), nullable=False, unique=True)
+    valor = db.Column(db.Integer, nullable=False, default=5000)
+    itens = db.relationship('Item', backref='dono_user', lazy=True)
+
+
+class Item(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    nome = db.Column(db.String(length=30), nullable=False)
+    preco = db.Column(db.Integer, nullable=False)
+    cod_barras = db.Column(db.String(length=12), unique=True, nullable=False)
+    descricao = db.Column(db.String(length=200), nullable=True)
+    dono = db.Column(db.Integer, db.ForeignKey('user.id'))
+
+    def __repr__(self):
+        return f"item {self.nome}"
+</pre>
+    </section>
+
+    <section class="teoria">
+
+        <h2>1 - from mercado import db</h2>
+        <p>Importa a instância do banco criada no <strong>__init__.py</strong>.</p>
+        <p>Sem isso:</p>
+        <ul>
+            <li>Não conseguimos criar tabelas</li>
+            <li>Não conseguimos usar db.Model</li>
+            <li>Não conseguimos usar db.Column</li>
+        </ul>
+
+        <hr>
+
+        <h2>2 - class User(db.Model)</h2>
+        <p>Cria uma tabela chamada <strong>user</strong> no banco de dados.</p>
+        <p><strong>db.Model</strong> indica que essa classe será uma tabela.</p>
+        <p>Cada atributo dentro da classe vira uma coluna.</p>
+
+        <hr>
+
+        <h2>3 - id = db.Column(db.Integer, primary_key=True)</h2>
+        <p>Cria uma coluna chamada <strong>id</strong>.</p>
+        <p>Tipo: inteiro.</p>
+        <p><strong>primary_key=True</strong> → chave primária.</p>
+        <p>Identifica cada registro de forma única.</p>
+
+        <hr>
+
+        <h2>4 - usuario</h2>
+        <p>Texto até 30 caracteres.</p>
+        <p><strong>nullable=False</strong> → não pode ser vazio.</p>
+        <p><strong>unique=True</strong> → não pode repetir.</p>
+
+        <hr>
+
+        <h2>5 - email</h2>
+        <p>Texto até 50 caracteres.</p>
+        <p>Não pode ser nulo.</p>
+        <p>Não pode repetir.</p>
+
+        <hr>
+
+        <h2>6 - senha</h2>
+        <p>Texto até 60 caracteres.</p>
+        <p>Obrigatória.</p>
+        <p>Marcada como única.</p>
+        <p><strong>Observação:</strong> Em sistemas reais, senha normalmente não é unique=True.</p>
+
+        <hr>
+
+        <h2>7 - valor</h2>
+        <p>Coluna inteira.</p>
+        <p>Obrigatória.</p>
+        <p>Se nada for informado → valor padrão = 5000.</p>
+
+        <hr>
+
+        <h2>8 - db.relationship</h2>
+        <p>Cria relacionamento entre User e Item.</p>
+        <p>Um usuário pode ter vários itens.</p>
+        <p><strong>backref='dono_user'</strong> permite acessar:</p>
+        <pre>item.dono_user</pre>
+        <p><strong>lazy=True</strong> define como os dados serão carregados.</p>
+
+        <hr>
+
+        <h2>9 - class Item(db.Model)</h2>
+        <p>Cria a tabela item.</p>
+
+        <hr>
+
+        <h2>10 - nome</h2>
+        <p>Texto até 30 caracteres.</p>
+        <p>Obrigatória.</p>
+
+        <hr>
+
+        <h2>11 - preco</h2>
+        <p>Coluna inteira.</p>
+        <p>Representa o preço.</p>
+        <p>Obrigatória.</p>
+
+        <hr>
+
+        <h2>12 - cod_barras</h2>
+        <p>Texto até 12 caracteres.</p>
+        <p>Não pode repetir.</p>
+        <p>Obrigatória.</p>
+
+        <hr>
+
+        <h2>13 - descricao</h2>
+        <p>Texto até 200 caracteres.</p>
+        <p>Pode ser vazia.</p>
+
+        <hr>
+
+        <h2>14 - dono (ForeignKey)</h2>
+        <p>Cria uma chave estrangeira.</p>
+        <p>Cada Item pertence a um User.</p>
+        <p><strong>'user.id'</strong> referencia:</p>
+        <ul>
+            <li>Tabela user</li>
+            <li>Coluna id</li>
+        </ul>
+
+        <hr>
+
+        <h2>15 - Método __repr__</h2>
+        <p>Define como o objeto será exibido no terminal.</p>
+        <pre>
+print(item)
+Saída:
+item Notebook
+        </pre>
+
+    </section>
+
+   <div class="container">
+
+    <h1>Atividade Prática — models.py</h1>
+
+    <div class="pergunta">
+        <p>1) Código responsável por importar o banco de dados configurado na aplicação.</p>
+        <textarea id="q1"></textarea>
+        <div id="f1" class="feedback"></div>
+    </div>
+
+    <div class="pergunta">
+        <p>2) Código que define a classe responsável pela tabela de usuários.</p>
+        <textarea id="q2"></textarea>
+        <div id="f2" class="feedback"></div>
+    </div>
+
+    <div class="pergunta">
+        <p>3) Código que cria a coluna id como chave primária.</p>
+        <textarea id="q3"></textarea>
+        <div id="f3" class="feedback"></div>
+    </div>
+
+    <div class="pergunta">
+        <p>4) Código que define corretamente o campo usuario.</p>
+        <textarea id="q4"></textarea>
+        <div id="f4" class="feedback"></div>
+    </div>
+
+    <div class="pergunta">
+        <p>5) Código que define corretamente o campo valor.</p>
+        <textarea id="q5"></textarea>
+        <div id="f5" class="feedback"></div>
+    </div>
+
+    <div class="pergunta">
+        <p>6) Código que cria o relacionamento entre User e Item.</p>
+        <textarea id="q6"></textarea>
+        <div id="f6" class="feedback"></div>
+    </div>
+
+    <div class="pergunta">
+        <p>7) Código que define a classe Item.</p>
+        <textarea id="q7"></textarea>
+        <div id="f7" class="feedback"></div>
+    </div>
+
+    <div class="pergunta">
+        <p>8) Código que cria a chave estrangeira ligando Item com User.</p>
+        <textarea id="q8"></textarea>
+        <div id="f8" class="feedback"></div>
+    </div>
+
+    <div class="pergunta">
+        <p>9) Código que define corretamente o campo cod_barras.</p>
+        <textarea id="q9"></textarea>
+        <div id="f9" class="feedback"></div>
+    </div>
+
+    <div class="pergunta">
+        <p>10) Método que retorna uma representação textual do objeto Item.</p>
+        <textarea id="q10"></textarea>
+        <div id="f10" class="feedback"></div>
+    </div>
+
+    <button onclick="corrigir()">Corrigir</button>
+
+    <div id="resultado"></div>
+
+</div>
+
+    
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

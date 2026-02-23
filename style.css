@@ -1,0 +1,117 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #333;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #1e3c72;
+}
+
+h2 {
+    color: #2a5298;
+    margin-top: 30px;
+    border-left: 5px solid #2a5298;
+    padding-left: 10px;
+}
+
+h3 {
+    color: #444;
+}
+
+.codigo-bloco {
+    background: #1e1e1e;
+    color: #00ff90;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: monospace;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+pre {
+    margin: 0;
+}
+
+.teoria p {
+    line-height: 1.6;
+}
+
+.teoria ul {
+    padding-left: 20px;
+}
+
+hr {
+    margin: 30px 0;
+    border: none;
+    border-top: 1px solid #ddd;
+}
+
+/* ===== ATIVIDADE ===== */
+
+.atividade {
+    margin-top: 50px;
+    padding: 30px;
+    background: #f4f7fb;
+    border-radius: 10px;
+}
+
+.pergunta {
+    margin-bottom: 25px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    font-family: monospace;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    resize: vertical;
+    transition: 0.3s;
+}
+
+textarea:focus {
+    border: 1px solid #2a5298;
+    outline: none;
+    box-shadow: 0 0 5px rgba(42,82,152,0.3);
+}
+
+button {
+    background: linear-gradient(90deg, #1e3c72, #2a5298);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.feedback {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+#resultado {
+    margin-top: 25px;
+    font-size: 20px;
+    font-weight: bold;
+}
